@@ -184,6 +184,13 @@ if command -v fnm &>/dev/null; then
 	fi
 fi
 
+## Laravel CLI: env.sh adds ~/.laravel/bin to PATH when present.
+if [[ -r "$HOME/.config/laravel-cli/env.sh" ]]; then
+	. "$HOME/.config/laravel-cli/env.sh"
+elif [[ -d "$HOME/.laravel/bin" && ":$PATH:" != *":$HOME/.laravel/bin:"* ]]; then
+	export PATH="$HOME/.laravel/bin:$PATH"
+fi
+
 ## Claude writes its plugin cache, sessions and transcripts to ~/.claude. If
 ## stow folded that directory into a symlink (it does when ~/.claude did not
 ## exist before `stow .`), all of it lands inside the dotfiles repo. Unfold:
